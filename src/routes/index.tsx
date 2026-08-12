@@ -58,10 +58,10 @@ function FlagsPage() {
       title="Early-warning flags"
       subtitle="Three detection passes across meeting minutes, the RFI log, change orders and daily site reports. Review each flag and mark whether it was a genuine catch."
       actions={
-        <div className="flex items-center gap-3">
-          <div className="text-right text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-3 mt-4 sm:mt-0">
+          <div className="text-left sm:text-right text-xs text-muted-foreground mr-auto sm:mr-0">
             <div className="font-mono uppercase tracking-widest">Last run</div>
-            <div>{lastRunAt ? new Date(lastRunAt).toLocaleString() : "never"}</div>
+            <div>{lastRunAt ? new Date(lastRunAt).toISOString().split('T')[0] : "never"}</div>
           </div>
           <Button
             onClick={() => {
@@ -71,6 +71,7 @@ function FlagsPage() {
               });
             }}
             disabled={analysing}
+            className="w-full sm:w-auto"
           >
             <RefreshCw className={cn("h-4 w-4", analysing && "animate-spin")} />
             {analysing ? "Running…" : "Re-run detection"}
@@ -83,19 +84,19 @@ function FlagsPage() {
         <Stat label="Reviewed" value={`${reviewed} / ${flags.length}`} />
         <Stat
           label="Avg lead time"
-          value={`${Math.round(flags.reduce((a, f) => a + f.leadTimeDays, 0) / flags.length)} days`}
+          value={flags.length > 0 ? `${Math.round(flags.reduce((a, f) => a + f.leadTimeDays, 0) / flags.length)} days` : "0 days"}
         />
         <Stat label="Sources connected" value="4" />
       </div>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-1 rounded-sm border border-border p-1">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-1 rounded-sm border border-border p-1 w-full sm:w-auto">
           {FILTERS.map((f) => (
             <button
               key={f}
               onClick={() => setFilter(f)}
               className={cn(
-                "rounded-sm px-3 py-1.5 text-xs font-medium transition-colors",
+                "rounded-sm px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap flex-1 sm:flex-none",
                 filter === f
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -105,16 +106,16 @@ function FlagsPage() {
             </button>
           ))}
         </div>
-        <div className="relative min-w-[220px] flex-1">
+        <div className="relative w-full sm:w-auto sm:min-w-[220px] flex-1">
           <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter by zone, trade or topic"
-            className="pl-9"
+            className="pl-9 w-full"
           />
         </div>
-        <span className="flex items-center gap-2 text-xs text-muted-foreground">
+        <span className="flex items-center gap-2 text-xs text-muted-foreground w-full sm:w-auto justify-end">
           <Filter className="h-3.5 w-3.5" /> {visible.length} shown
         </span>
       </div>
@@ -255,7 +256,7 @@ function FlagSheet({ flag, onClose }: { flag: Flag | null; onClose: () => void }
             <h4 className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
               Your review
             </h4>
-            <div className="mt-3 grid grid-cols-3 gap-2">
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
               {(
                 [
                   ["valid", "Valid catch"],

@@ -41,7 +41,8 @@ export function VerdictBadge({ verdict }: { verdict: "valid" | "known" | "false_
 }
 
 export function MiniTrend({ data }: { data: { label: string; value: number; baseline: number }[] }) {
-  const max = Math.max(...data.map((d) => Math.max(d.value, d.baseline))) || 1;
+  const max = data.length > 0 ? Math.max(...data.map((d) => Math.max(d.value, d.baseline))) : 1;
+  const safeMax = max <= 0 ? 1 : max;
   return (
     <div className="flex h-16 items-end gap-1.5">
       {data.map((d) => (
@@ -49,11 +50,11 @@ export function MiniTrend({ data }: { data: { label: string; value: number; base
           <div className="relative flex h-14 w-full items-end">
             <div
               className="w-full rounded-t-sm bg-primary/80"
-              style={{ height: `${(d.value / max) * 100}%` }}
+              style={{ height: `${(d.value / safeMax) * 100}%` }}
             />
             <div
               className="absolute left-0 w-full border-t border-dashed border-muted-foreground/60"
-              style={{ bottom: `${(d.baseline / max) * 100}%` }}
+              style={{ bottom: `${(d.baseline / safeMax) * 100}%` }}
             />
           </div>
           <span className="font-mono text-[9px] text-muted-foreground">{d.label}</span>

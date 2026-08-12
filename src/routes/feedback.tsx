@@ -40,7 +40,8 @@ function FeedbackPage() {
       ) : (
         <div className="space-y-3">
           {rows.map((r) => {
-            const flag = flags.find((f) => f.id === r.flagId)!;
+            const flag = flags.find((f) => f.id === r.flagId);
+            if (!flag) return null;
             return (
               <div key={r.flagId} className="rounded-md border border-border bg-card p-5">
                 <div className="flex flex-wrap items-center gap-3">
@@ -49,7 +50,7 @@ function FeedbackPage() {
                   </span>
                   <VerdictBadge verdict={r.verdict} />
                   <span className="ml-auto font-mono text-[10px] text-muted-foreground">
-                    {new Date(r.reviewedAt).toLocaleString()}
+                    {new Date(r.reviewedAt).toISOString().split('T')[0]}
                   </span>
                 </div>
                 <h3 className="mt-2 text-base font-semibold">{flag.title}</h3>
